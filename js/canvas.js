@@ -285,7 +285,7 @@ export class CanvasManager {
 
     saveState() {
         this.history = this.history.slice(0, this.historyIndex + 1);
-        this.history.push([...this.pixels]);
+        this.history.push(JSON.parse(JSON.stringify(this.pixels)));
         
         if (this.history.length > this.maxHistory) {
             this.history.shift();
@@ -294,19 +294,29 @@ export class CanvasManager {
         this.historyIndex = this.history.length - 1;
     }
 
+    saveBeforeAction() {
+        this.saveState();
+    }
+
     undo() {
         if (this.historyIndex > 0) {
             this.historyIndex--;
-            this.pixels = [...this.history[this.historyIndex]];
+            this.pixels = JSON.parse(JSON.stringify(this.history[this.historyIndex]));
             this.redraw();
+            if (this.app && this.app.animationManager) {
+                this.app.animationManager.updateCurrentFrame();
+            }
         }
     }
 
     redo() {
         if (this.historyIndex < this.history.length - 1) {
             this.historyIndex++;
-            this.pixels = [...this.history[this.historyIndex]];
+            this.pixels = JSON.parse(JSON.stringify(this.history[this.historyIndex]));
             this.redraw();
+            if (this.app && this.app.animationManager) {
+                this.app.animationManager.updateCurrentFrame();
+            }
         }
     }
 

@@ -3,7 +3,7 @@ export class ExportManager {
         this.app = app;
     }
 
-    createExportCanvas(withBackground = true) {
+    createExportCanvas(withBackground = true, bgColor = null) {
         const currentFrame = this.app.animationManager.frames[this.app.animationManager.currentFrameIndex];
         const size = this.app.canvasManager.size;
         const scale = 10;
@@ -14,8 +14,8 @@ export class ExportManager {
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
 
-        if (withBackground && this.app.bgColorMode === 'color') {
-            ctx.fillStyle = this.app.bgColor;
+        if (withBackground) {
+            ctx.fillStyle = bgColor || (this.app.bgColorMode === 'color' ? this.app.bgColor : '#ffffff');
             ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
@@ -32,9 +32,15 @@ export class ExportManager {
         return canvas;
     }
 
-    exportPNG() {
+    getExportBgColor() {
         const transparent = document.getElementById('export-transparent').checked;
-        const canvas = this.createExportCanvas(!transparent);
+        if (transparent) return null;
+        return this.app.bgColorMode === 'color' ? this.app.bgColor : '#ffffff';
+    }
+
+    exportPNG() {
+        const bgColor = this.getExportBgColor();
+        const canvas = this.createExportCanvas(bgColor !== null, bgColor);
         const link = document.createElement('a');
         link.download = `pixel-art-frame-${this.app.animationManager.currentFrameIndex + 1}.png`;
         link.href = canvas.toDataURL('image/png');
@@ -42,7 +48,8 @@ export class ExportManager {
     }
 
     exportJPG() {
-        const canvas = this.createExportCanvas(true);
+        const bgColor = this.getExportBgColor() || '#ffffff';
+        const canvas = this.createExportCanvas(true, bgColor);
         const link = document.createElement('a');
         link.download = `pixel-art-frame-${this.app.animationManager.currentFrameIndex + 1}.jpg`;
         link.href = canvas.toDataURL('image/jpeg', 0.95);
@@ -50,8 +57,8 @@ export class ExportManager {
     }
 
     exportWebP() {
-        const transparent = document.getElementById('export-transparent').checked;
-        const canvas = this.createExportCanvas(!transparent);
+        const bgColor = this.getExportBgColor();
+        const canvas = this.createExportCanvas(bgColor !== null, bgColor);
         const link = document.createElement('a');
         link.download = `pixel-art-frame-${this.app.animationManager.currentFrameIndex + 1}.webp`;
         link.href = canvas.toDataURL('image/webp', 0.95);
@@ -62,7 +69,8 @@ export class ExportManager {
         const frames = this.app.animationManager.getAllFramesForExport();
         if (frames.length === 0) return;
 
-        const transparent = document.getElementById('export-transparent').checked;
+        const bgColor = this.getExportBgColor();
+        const useBg = bgColor !== null;
         const size = this.app.canvasManager.size;
         const scale = 10;
 
@@ -72,8 +80,8 @@ export class ExportManager {
         const ctx = spriteCanvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
 
-        if (!transparent && this.app.bgColorMode === 'color') {
-            ctx.fillStyle = this.app.bgColor;
+        if (useBg) {
+            ctx.fillStyle = bgColor;
             ctx.fillRect(0, 0, spriteCanvas.width, spriteCanvas.height);
         }
 
@@ -93,6 +101,8 @@ export class ExportManager {
 
         this.showLoading(true);
 
+        const bgColor = this.getExportBgColor();
+        const useBg = bgColor !== null;
         const size = this.app.canvasManager.size;
         const scale = 10;
         const scaledSize = size * scale;
@@ -100,7 +110,7 @@ export class ExportManager {
         const gifCanvas = document.createElement('canvas');
         gifCanvas.width = scaledSize;
         gifCanvas.height = scaledSize;
-        const ctx = gifCanvas.getContext('2d');
+        const ctx = gifCanvas.getContext('2d', { willReadFrequently: true });
         ctx.imageSmoothingEnabled = false;
 
         const framesData = [];
@@ -108,11 +118,18 @@ export class ExportManager {
         let currentIndex = 0;
         const processFrame = () => {
             if (currentIndex >= frames.length) {
-                this.createGIF(framesData, scaledSize);
+                setTimeout(() => {
+                    this.createGIF(framesData, scaledSize);
+                }, 50);
                 return;
             }
 
-            ctx.clearRect(0, 0, scaledSize, scaledSize);
+            if (useBg) {
+                ctx.fillStyle = bgColor;
+                ctx.fillRect(0, 0, scaledSize, scaledSize);
+            } else {
+                ctx.clearRect(0, 0, scaledSize, scaledSize);
+            }
             ctx.drawImage(frames[currentIndex], 0, 0, scaledSize, scaledSize);
             framesData.push(ctx.getImageData(0, 0, scaledSize, scaledSize));
 
@@ -130,13 +147,24 @@ export class ExportManager {
             gif.addFrame(frame);
         });
 
-        const blob = gif.finish();
-        const link = document.createElement('a');
-        link.download = 'pixel-animation.gif';
-        link.href = URL.createObjectURL(blob);
-        link.click();
-
-        this.showLoading(false);
+        setTimeout(() => {
+            try {
+                const uint8Array = gif.finish();
+                if (!uint8Array || uint8Array.length === 0) {
+                    throw new Error('GIF encoding failed - empty result');
+                }
+                const blob = new Blob([uint8Array], { type: 'image/gif' });
+                const link = document.createElement('a');
+                link.download = 'pixel-animation.gif';
+                link.href = URL.createObjectURL(blob);
+                link.click();
+            } catch (err) {
+                console.error('GIF export error:', err);
+                alert(this.app.currentLang === 'zh' ? 'GIF导出失败：' + err.message : 'GIF export failed: ' + err.message);
+            } finally {
+                this.showLoading(false);
+            }
+        }, 50);
     }
 
     createGIFEncoder(width, height, delay) {
@@ -300,13 +328,15 @@ class SimpleGIFEncoder {
     }
 
     quantizeFrame(imageData, palette) {
-        const data = new Uint8Array(imageData.data.length);
+        const pixelCount = imageData.width * imageData.height;
+        const data = new Uint8Array(pixelCount);
         
-        for (let i = 0; i < imageData.data.length; i += 4) {
-            const r = imageData.data[i];
-            const g = imageData.data[i + 1];
-            const b = imageData.data[i + 2];
-            const a = imageData.data[i + 3];
+        for (let i = 0; i < pixelCount; i++) {
+            const srcIdx = i * 4;
+            const r = imageData.data[srcIdx];
+            const g = imageData.data[srcIdx + 1];
+            const b = imageData.data[srcIdx + 2];
+            const a = imageData.data[srcIdx + 3];
             
             let closestIndex = 0;
             let minDist = Infinity;

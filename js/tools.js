@@ -58,6 +58,7 @@ export class ToolManager {
         const { x, y } = this.getPixelCoords(e);
         this.lastPixel = { x, y };
         
+        this.app.canvasManager.saveBeforeAction();
         this.useTool(x, y);
     }
 
