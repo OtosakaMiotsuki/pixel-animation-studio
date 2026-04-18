@@ -1,125 +1,158 @@
-# 🎨 Pixel Animation Studio
+# 🎨 像素动画工作室
 
-A fun and lightweight web-based pixel art editor and animation maker. Create beautiful pixel art drawings and turn them into animations!
+一个有趣且轻量级的网页像素画编辑器与动画制作工具。创作精美的像素画并将其变成动画！
 
-## ✨ Features
+[🇺🇸 English Version](README_EN.md)
 
-### Drawing Tools
-- **Brush** - Draw pixels with adjustable size
-- **Eraser** - Remove pixels
-- **Fill** - Flood fill areas with color
-- **Color Picker** - Pick colors from your artwork
+## ✨ 功能特性
 
-### Animation
-- **Multi-frame support** - Create animations with multiple frames
-- **Frame management** - Add, delete, and duplicate frames
-- **Playback controls** - Play, pause, and navigate through frames
-- **Onion skinning** - See previous frame as a semi-transparent overlay
-- **Adjustable FPS** - Control animation speed (1-30 FPS)
+### 绘图工具
+- **画笔** - 可调节大小的像素绘制
+- **橡皮擦** - 擦除像素
+- **填充** - 区域颜色填充
+- **取色器** - 从画布上拾取颜色
 
-### Export Options
-- **PNG** - Export current frame as PNG image
-- **Sprite Sheet** - Export all frames as a horizontal sprite sheet
-- **GIF** - Export animation as animated GIF
+### 动画
+- **多帧支持** - 创建包含多帧的动画
+- **帧管理** - 添加、删除和复制帧
+- **播放控制** - 播放、暂停和导航帧
+- **洋葱皮** - 以半透明叠加方式查看上一帧
+- **可调帧率** - 控制动画速度（1-30 FPS）
 
-### Other Features
-- **Undo/Redo** - Ctrl+Z / Ctrl+Y
-- **Auto-save** - Projects are automatically saved to local storage
-- **Import images** - Load images to convert to pixel art
-- **Adjustable canvas size** - 16x16, 32x32, 48x48, or 64x64
-- **Zoom controls** - Zoom in/out to work on details
-- **Grid overlay** - Toggle grid for precision drawing
+### 导出选项
+- **PNG** - 将当前帧导出为 PNG 图片
+- **JPG** - 将当前帧导出为 JPG 图片
+- **WebP** - 将当前帧导出为 WebP 图片
+- **精灵图** - 将所有帧导出为水平精灵图
+- **GIF** - 将动画导出为动态 GIF
 
-## 🚀 Getting Started
+### 其他功能
+- **撤销/重做** - Ctrl+Z / Ctrl+Y
+- **自动保存** - 项目自动保存到浏览器本地存储
+- **导入图片** - 加载外部图片并转换为像素画
+- **可调画布大小** - 16x16、32x32、48x48 或 64x64
+- **缩放控制** - 放大/缩小以处理细节
+- **网格叠加** - 切换网格以精确绘制
+- **主题切换** - 支持多种主题配色
+- **背景设置** - 自定义背景颜色和透明度
+- **项目保存/加载** - 导出和导入 .pxa 项目文件
+- **帧拖拽排序** - 拖动帧缩略图调整顺序
+- **时间线高度可调** - 拖动调整时间线区域高度
 
-### Quick Start
-Simply double-click `index.html` to open the app in your browser!
+## 🚀 快速开始
 
-### Using a Local Server (Recommended)
-For the best experience, run a local development server:
+### 简单使用
+直接双击 `index.html` 在浏览器中打开即可！
+
+### 使用本地服务器（推荐）
+为了获得最佳体验，建议运行本地开发服务器：
 
 **Python:**
 ```bash
 cd pixel-animation-studio
-python -m http.server 8000
+python server.py
 ```
 
-Then open http://localhost:8000 in your browser.
+然后打开 http://localhost:8000
 
-**Node.js:**
-```bash
-cd pixel-animation-studio
-npx http-server -p 8000
-```
+## 📖 使用说明
 
-## 📖 How to Use
+### 绘制
+1. 从左侧工具栏选择工具（画笔、橡皮擦、填充或取色器）
+2. 从调色板选择颜色或使用自定义颜色选择器
+3. 在画布上点击并拖动进行绘制
 
-### Drawing
-1. Select a tool from the left toolbar (Brush, Eraser, Fill, or Picker)
-2. Choose a color from the color palette or use the custom color picker
-3. Click and drag on the canvas to draw
+### 创建动画
+1. 绘制第一帧
+2. 点击"+ 帧"添加新帧，或点击"📋"复制当前帧
+3. 在每一帧上绘制
+4. 点击"▶ 播放"预览动画
+5. 调整 FPS 控制动画速度
 
-### Creating Animations
-1. Draw your first frame
-2. Click "+ Frame" to add a new frame, or "📋" to duplicate the current frame
-3. Draw on each frame
-4. Click "▶ Play" to preview your animation
-5. Adjust FPS to control animation speed
+### 导出
+- 点击 **PNG/JPG/WebP** 保存当前帧为图片
+- 点击 **精灵图** 将所有帧导出为单张图片
+- 点击 **GIF** 创建动态 GIF
 
-### Exporting
-- Click **PNG** to save the current frame as an image
-- Click **Sprite Sheet** to export all frames in a single image
-- Click **GIF** to create an animated GIF
+### 保存项目
+- 点击顶部 💾 按钮将项目保存为 .pxa 文件
+- 点击 📂 按钮导入之前保存的项目文件
 
-## ⌨️ Keyboard Shortcuts
+## ⌨️ 键盘快捷键
 
-| Shortcut | Action |
-|----------|--------|
-| `B` | Brush tool |
-| `E` | Eraser tool |
-| `G` | Fill tool |
-| `I` | Color picker |
-| `Ctrl+Z` | Undo |
-| `Ctrl+Y` | Redo |
-| `Space` | Play/Pause animation |
-| `+` | Zoom in |
-| `-` | Zoom out |
+| 快捷键 | 功能 |
+|--------|------|
+| `B` | 画笔工具 |
+| `E` | 橡皮擦工具 |
+| `G` | 填充工具 |
+| `I` | 取色器 |
+| `Ctrl+Z` | 撤销 |
+| `Ctrl+Y` | 重做 |
+| `Space` | 播放/暂停动画 |
+| `+` | 放大 |
+| `-` | 缩小 |
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 pixel-animation-studio/
-├── index.html          # Main HTML file
+├── index.html          # 主 HTML 文件
 ├── css/
-│   └── style.css       # Stylesheet
+│   └── style.css       # 样式表
 ├── js/
-│   ├── main.js         # Main application controller
-│   ├── canvas.js       # Canvas and pixel management
-│   ├── tools.js        # Drawing tools logic
-│   ├── animation.js    # Animation frame management
-│   └── export.js       # Export functionality (PNG, GIF, Sprite Sheet)
-└── README.md           # This file
+│   ├── main.js         # 主应用控制器
+│   ├── canvas.js       # 画布和像素管理
+│   ├── tools.js        # 绘图工具逻辑
+│   ├── animation.js    # 动画帧管理
+│   └── export.js       # 导出功能（PNG、GIF、精灵图等）
+├── server.py           # 本地开发服务器
+└── README.md           # 说明文档
 ```
 
-## 🌐 Browser Compatibility
+## 🌐 浏览器兼容性
 
 - Chrome 80+
 - Firefox 75+
 - Safari 13+
 - Edge 80+
 
-## 📝 Notes
+## 📝 注意事项
 
-- All data is stored locally in your browser
-- No server or backend required
-- Works offline once loaded
-- Built with pure HTML5, CSS3, and JavaScript - no frameworks needed!
+- 所有数据存储在浏览器本地
+- 无需服务器或后端
+- 加载后可离线使用
+- 使用纯 HTML5、CSS3 和 JavaScript 构建 - 无需任何框架！
 
-## 🎯 Tips
+## 🎯 使用技巧
 
-- Use **onion skinning** when creating animations to see where your previous frame was drawn
-- Start with a small canvas (16x16 or 32x32) for easier pixel art
-- Duplicate frames to make small incremental changes for smooth animations
-- Use the grid overlay for precise pixel placement
+- 创建动画时使用**洋葱皮**功能，可以看到上一帧的绘制位置
+- 从小画布（16x16 或 32x32）开始，更容易绘制像素画
+- 复制帧后进行小幅修改，可以制作流畅的动画
+- 使用网格叠加进行精确的像素定位
+- 拖动时间线顶部边缘可调整时间线高度
+- 拖动帧缩略图可调整帧的顺序
 
-Enjoy creating pixel art! 🎨✨
+## 🖥️ 部署到服务器
+
+这是一个纯静态网站项目，可以轻松部署到任何 Web 服务器：
+
+### 使用 1Panel + OpenResty
+1. 将项目文件上传到服务器
+2. 在 1Panel 中创建静态网站
+3. 确保 MIME 类型正确配置（.js 返回 application/javascript）
+
+### 使用 Nginx
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /path/to/pixel-animation-studio;
+    index index.html;
+    
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+享受像素画创作的乐趣吧！🎨✨
